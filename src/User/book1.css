@@ -25,6 +25,7 @@ body
     height: 100vh;
     background: linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)), url(../Media/Thumbnails/imax.jpg);
     background-size: cover;
+    background-repeat: no-repeat;
     background-position: center;
     padding: 10px 8%;
     position: relative;
@@ -44,12 +45,10 @@ nav
     cursor: pointer;
 }
 
-
-.title h1 
+.title h1
 {
     margin-top: 2.5%;
-    margin-left: 5%;
-    width: 90%;
+    text-align: center;
     font-size: 55px;
     line-height: 70px;
     font-weight: 600;
@@ -103,7 +102,10 @@ nav
     background: transparent;
     border: none;
     border-bottom: 5px solid white;
-
+    color:white;
+    font-size: 3rem;
+    text-align: center;
+    width: 100%;
 }
 #add, #subtract
 {
@@ -146,12 +148,11 @@ button
     cursor: pointer;
     padding: 5px 60px;
     height: 2.5em;
-    width: 20%;
     margin-top: 2%;
+    width: 20%;
     margin-left: 40%;
-
+    margin-right: 40%;
 }
-
 
 .footer 
 {
@@ -186,16 +187,69 @@ button
     {
         position: unset;
         transform: none;
-        padding-top: 150px;
+        padding-top: 30px;
     }
 
     .title h1 
     {
-        font-size: 30px;
+        font-size: 1.6rem;
+        width: 100%;
+        line-height: 30px;
     }
-    .moviename
+    .title h2
     {
-        font-size: 0.85rem;
-        text-align: center;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+    .title p
+    {
+        margin-bottom: 10px;
+        width: 100%;
+        line-height: 50px;
+        opacity: 0.75;
+        margin-left: 0%;
+        text-align: justify;
+    }
+    .container
+    {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .number
+    {
+        width: 70%;
+        margin-left: 15%;
+        margin-bottom: 1rem;
+    }
+    .number h3
+    {
+        font-size: 1.2rem;
+    }
+    #add, #subtract
+    {
+        margin: 0px 10px;
+        padding: 5px 5px;
+        font-size: 1.5rem;
+        height: 3rem;
+    }
+    .number div input
+    {
+        height: 3rem;
+        border-bottom: 3px solid white;
+        font-size: 1.5rem;
+        width: 50%;
+    }
+
+    #button
+    {
+        font-size: 1.45rem;
+        width: 50%;
+        margin-left: 25%;
+        margin-right: 25%;
+    }
+    .footer
+    {
+        margin-top: 150px;
     }
 }

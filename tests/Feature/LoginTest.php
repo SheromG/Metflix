@@ -57,6 +57,15 @@ class LoginTest extends TestCase
         $this->get('/login', ['X-Forwarded-Proto' => 'https'])->assertSee('action="https://', false);
     }
 
+    public function test_only_the_demo_warns_visitors(): void
+    {
+        $this->get('/register')->assertDontSee('This is a demo');
+
+        $this->app->detectEnvironment(fn () => 'demo');
+
+        $this->get('/register')->assertSee('This is a demo');
+    }
+
     public function test_repeated_wrong_passwords_are_blocked(): void
     {
         $user = User::factory()->create();

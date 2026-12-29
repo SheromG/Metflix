@@ -6,3 +6,4 @@
 - The unique index on `booking_seats` prevents double booking. Keep it.
 - Customers and admins share the `users` table, separated by `is_admin`. Never make `is_admin` fillable.
 - Before finishing, run `php artisan test`, `npm run build` and `php vendor/bin/pint --test`.
+- The Vercel site is a throwaway demo on SQLite with `APP_ENV=demo`, built by the `Dockerfile`. Its data resets.

@@ -29,7 +29,7 @@ Open http://localhost:8000. `migrate` asks to create the database the first time
 | User 1 | `/login` | `sherom@metflix.test` | `metflix123` |
 | User 2 | `/login` | `user@metflix.test` | `metflix123` |
 
-They are for local testing only. The password is public, so the seeder refuses to create them when `APP_ENV` is `production`.
+They are for local testing and the demo. The password is public, so the seeder refuses to create them when `APP_ENV` is `production`.
 
 To make your own accounts:
 
@@ -56,27 +56,21 @@ Showtimes, the number of seats and the booking limits are in `app/Models/Booking
 | `php artisan test` | Runs the tests |
 | `php vendor/bin/pint` | Formats the PHP code |
 
-## Deploying to Vercel
+## Demo on Vercel
 
-Vercel builds the `Dockerfile` and runs the site as a container. Your computer uses SQLite, but the live site needs a Postgres database, because Vercel does not keep files that the site writes.
+Vercel builds the `Dockerfile` and runs the site as a container. The build creates a SQLite database with the current movies and the test accounts above, so no database setup is needed.
 
-1. In Vercel, import this repository, then create a Postgres database (such as Neon) from the Storage tab.
-2. Add two environment variables to the project:
-   - `APP_KEY`: the output of `php artisan key:generate --show`
-   - `DB_URL`: the database's connection link, which starts with `postgresql://`
-3. Set up the live database from Git Bash on your computer. The first line waits for you to paste the connection link and press Enter. It stays hidden.
+1. In Vercel, import this repository.
+2. Add one environment variable, `APP_KEY`: the output of `php artisan key:generate --show`. Never commit it.
+3. Deploy.
 
-   ```bash
-   read -rs DB_URL && export DB_URL DB_CONNECTION=pgsql
-   php -d extension=pdo_pgsql artisan migrate --force
-   php -d extension=pdo_pgsql artisan metflix:sync
-   php -d extension=pdo_pgsql artisan metflix:admin
-   unset DB_URL DB_CONNECTION
-   ```
+This setup is for a demo only:
 
-4. Redeploy the project so it uses the new variables.
+- Vercel does not keep files that the site writes. New accounts, bookings and admin changes disappear when the container restarts, and a redeploy starts again.
+- Under heavy traffic Vercel can run more than one container. Each has its own data, so a booking may not show up everywhere.
+- The admin password is public. Anyone can change movies and see the names, emails and bookings of people who sign up.
 
-Run the `migrate` step again whenever a new version adds a migration. Never commit the two values.
+For a real site, use a hosted Postgres or MySQL database and set `APP_ENV` to `production`, which also blocks the test accounts.
 
 ## Data
 

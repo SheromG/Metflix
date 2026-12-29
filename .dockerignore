@@ -8,3 +8,5 @@ database/*.sqlite*
 bootstrap/cache/*.php
 storage/logs/*.log
 storage/framework/views/*.php
+docs
+tests
